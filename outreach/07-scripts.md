@@ -7,7 +7,7 @@ Every script is casual, specific, **under 80 words**, and contains **zero emojis
 ## Direct Messages (4)
 
 ### DM 1 — No views
-Saw your post about no views. Looked at your shop — [listing] opens with [word], so the scent is buried past word 3 where Etsy barely weighs it. Move the scent to the front, put your size in the title and tags. Want the free 5-question checker I use? Scores it in 2 min.
+Saw your post about no views. Looked at your shop — [their listing] opens with [their first word], so the scent is buried past word 3 where Etsy barely weighs it. Move the scent to the front, put your size in the title and tags. Want the free 5-question checker I use? Scores it in 2 min.
 
 ### DM 2 — Post-checker
 Checked your answers — [X]/5. Two fixes: front-load the exact scent or occasion in words 1-3, and swap every single-word or off-season tag for a 2-3 word buyer phrase, max 20 chars. I built 20 candle title formulas and 8 tag sets that do it for you, $14, instant download, 7-day refund, keep the file. Want the link?

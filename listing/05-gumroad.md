@@ -22,7 +22,7 @@ WHAT'S INSIDE
 
 How Etsy search reads a title — 142 words, rule-based, no theory
 20 title formulas with worked examples, each traced to a ranking listing
-8 character-checked tag sets, 13 tags each, every one under 20 characters
+8 character-checked tag sets, 13 tags each, every one 20 characters or fewer
 Category and attribute checklist
 9 mistakes that quietly suppress candle listings
 A 6-step rewrite worksheet, one listing at a time

@@ -4,7 +4,7 @@
 
 **Form Title:** `Free 2-Minute Etsy Candle Listing Checker`
 
-**Form Intro:** `Paste one listing below. Five quick checks show if Etsy search is suppressing your title or tags. Score is 0–5.`
+**Form Intro:** `Paste one listing and answer five quick checks. Scores your title and tags 0-5 in about two minutes.`
 
 ---
 
@@ -21,8 +21,9 @@ Put the listing URL/title **first** and Email (optional) **last** so buyers aren
 
 ### Q2 — Keyword Repeats (0 or 1 pt, column D)
 **Prompt:** `How many times do you repeat the exact same phrase (or stuff "candle" across unrelated words) in your title?`
-- `Once or twice (only for distinct phrases like "Fall Candle / Mason Jar Candle")` → **+1 point**
-- `Repeated 3+ times or stuffed across unrelated phrases` → **0 points**
+- `Once` → **+1 point**
+- `Two or three times, each inside a different phrase (e.g. "Fall Candle / Mason Jar Candle")` → **+1 point**
+- `Four or more times, or repeated as a bare word` → **0 points**
 
 ### Q3 — Dead Single-Word Tags (0 or 1 pt, column E)
 **Prompt:** `How many of your 13 Etsy tags are single words (like "candle", "soy", "gift", "lavender")?`
@@ -47,7 +48,7 @@ Put the listing URL/title **first** and Email (optional) **last** so buyers aren
 
 Column map: `A` = Timestamp, `B` = Listing URL/title, `C:G` = Q1–Q5, `H` = Email (optional). Put this formula in column `I` (row 2):
 ```excel
-=IF(LEFT(C2,3)="Yes",1,0) + IF(LEFT(D2,4)="Once",1,0) + IF(LEFT(E2,1)="0",1,0) + IF(LEFT(F2,2)="No",1,0) + IF(LEFT(G2,3)="Yes",1,0)
+=IF(LEFT(C2,3)="Yes",1,0) + IF(OR(LEFT(D2,4)="Once",LEFT(D2,3)="Two"),1,0) + IF(LEFT(E2,1)="0",1,0) + IF(LEFT(F2,2)="No",1,0) + IF(LEFT(G2,3)="Yes",1,0)
 ```
 Range: **0 to 5**.
 

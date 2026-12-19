@@ -12,29 +12,27 @@
 
 ## Description
 
-Your candle listings aren't bad. They're invisible.
-Etsy reads the first three words of your title and your 13 tags before it reads anything else.
-If those slots are built on vibes instead of buyer search terms, great photos won't save you.
+Your title starts with "handmade." The listings outranking you don't.
 
-This kit gives you the exact title structures, character-checked tags, and rewrite checklist to rebuild your candle shop in an afternoon.
+16 of the top 20 candle listings I pulled lead with the scent or the occasion in the first three words. None lead with a shop name, and none lead with "handmade." That front position is the part Etsy weighs hardest, and most candle shops spend it on words nobody types.
 
-### What's inside
-- How Etsy search reads a title (under 150 words, rule-based — no theory)
-- 20 distinct fill-in-the-blank title formulas with 2 worked examples each
-- 8 complete tag sets, 13 tags each (104 tags, every single one character-checked ≤ 20 characters)
-- Category + attribute checklist so your listings stop vanishing from filtered searches
-- 9 quiet mistakes that suppress candle listings
-- A 6-step rewrite worksheet you can repeat for every SKU in your shop
-- Bonus: 5-question listing checker spec to score any title + tag set in 2 minutes
+This kit is those 20 structures turned into fill-in-the-blanks, plus 8 tag sets built from the phrases the ranking listings actually use.
 
-### Who it's for
-- Candle makers with live Etsy listings that get little or no search traffic
-- Sellers using soy, coconut wax, wooden wick, mason jar, concrete, or travel-tin formats
-- Shops ready to spend one focused afternoon rebuilding titles, tags, and attributes
+WHAT'S INSIDE
 
-### Who it's not for
-- People who haven't opened a shop or listed a product yet
-- Sellers looking for paid ad strategies, wholesale outreach, or photography tutorials
-- Anyone expecting one copy-paste tag set to rank across unrelated candle styles (each set is an alternative, not meant to be merged)
+How Etsy search reads a title — 142 words, rule-based, no theory
+20 title formulas with worked examples, each traced to a ranking listing
+8 character-checked tag sets, 13 tags each, every one under 20 characters
+Category and attribute checklist
+9 mistakes that quietly suppress candle listings
+A 6-step rewrite worksheet, one listing at a time
 
-**instant download, 7-day refund, keep the file.**
+WHO IT'S FOR
+Candle makers with live listings and no views.
+
+WHO IT'S NOT FOR
+Anyone who hasn't launched yet. This rebuilds listings, it doesn't create them.
+
+Two rules the kit repeats because they matter: sizes are search terms, so "16 oz candle" goes in the title and tags, never buried in the description. And never merge two tag sets into one listing — each set is an alternative, not additive.
+
+Instant download. 7-day refund, no questions, keep the file.

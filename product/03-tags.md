@@ -1,6 +1,6 @@
 ﻿# Step 3 — 8 Verified Etsy Tag Sets (13 Tags Each)
 
-Every tag verified programmatically with PowerShell (`\.Length`): **hard limit 20 characters**, multi-word phrases only, zero duplicates within a set.
+Every tag verified programmatically with PowerShell (`.Length`): **hard limit 20 characters**, multi-word phrases only, zero duplicates within a set.
 
 Note: These tag sets mine the seed clusters (`scent`, `material`, `gift`, `occasion`, `aesthetic`, `seasonal`, `problem`) and `S1`/`S2` titles. Replace 2-3 tags per listing with your exact scent name (per confirmed tactic: scent name is a search term; avoid `calming candle`).
 

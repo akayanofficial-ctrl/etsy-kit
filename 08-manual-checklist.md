@@ -5,18 +5,18 @@ Everything upstream of logins, publishing, and human posting is built inside `C:
 ## 1. Export the PDF (~5 min)
 - [ ] Open `C:\Users\sabuf\etsy-kit\product\04-product.md` in Google Docs, Word, or Notion.
 - [ ] Check formatting: clean page breaks before sections 2, 3, 4, 5, and 6.
-- [ ] Export as `Etsy-Candle-Title-Tag-Rebuild-Kit.pdf`.
+- [ ] Export as `Etsy-Candle-Titles-Tags-Kit.pdf`.
 - [ ] Spot-check 5 tags and confirm the two required rules (size tokens + no merging tag sets) look crisp on the page.
 
 ## 2. Publish on Gumroad (~10 min)
 - [ ] Log into Gumroad (use your dedicated `.agent-profile` browser if wiring CLI later).
 - [ ] Create a new **Digital Product**:
-  - **Title:** `Etsy Title & Tag Rebuild Kit — Candles`
-  - **Subtitle:** `20 title formulas and 8 verified tag sets built for candle shops. Copy, paste, relist.`
+  - **Title:** `Etsy Candle Titles & Tags — 20 Formulas, 8 Sets`
+  - **Subtitle:** `20 title formulas and 8 tag sets built from ranking listings. Copy, paste, relist.`
   - **Price:** `$14`
-  - **Refund Policy Toggle:** ON — match description copy (`instant download, 48-hour refund, keep the file`).
+  - **Refund Policy Toggle:** ON — match description copy (`instant download, 7-day refund, keep the file`).
   - **Description:** Paste from `listing/05-gumroad.md`.
-- [ ] Upload `Etsy-Candle-Title-Tag-Rebuild-Kit.pdf`.
+- [ ] Upload `Etsy-Candle-Titles-Tags-Kit.pdf`.
 - [ ] Add a clean cover image (Canva free tier, 1280×720).
 - [ ] Publish and test-open the live Gumroad URL in an incognito window.
 

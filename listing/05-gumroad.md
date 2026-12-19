@@ -6,7 +6,7 @@
 
 **Price:** `$14`
 
-**Refund / Delivery Line:** `instant download, 48-hour refund, keep the file`
+**Refund / Delivery Line:** `instant download, 7-day refund, keep the file`
 
 ---
 
@@ -37,4 +37,4 @@ This kit gives you the exact title structures, character-checked tags, and rewri
 - Sellers looking for paid ad strategies, wholesale outreach, or photography tutorials
 - Anyone expecting one copy-paste tag set to rank across unrelated candle styles (each set is an alternative, not meant to be merged)
 
-**instant download, 48-hour refund, keep the file.**
+**instant download, 7-day refund, keep the file.**

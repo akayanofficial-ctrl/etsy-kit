@@ -5,7 +5,7 @@ Workspace: `C:\Users\sabuf\etsy-kit`
 
 ## Assumptions
 1. **Target audience:** Independent Etsy candle sellers (hand-poured, soy/coconut wax, gift/occasion, seasonal, and minimalist/home-decor candles) who have low views or weak conversion from Etsy search.
-2. **Product format:** PDF-ready Markdown deliverable (`product/04-product.md`) plus supporting copy, checker spec, and outreach assets, priced at **$14** on Gumroad as an instant digital download with a **48-hour refund, keep the file** policy.
+2. **Product format:** PDF-ready Markdown deliverable (`product/04-product.md`) plus supporting copy, checker spec, and outreach assets, priced at **$14** on Gumroad as an instant digital download with a **7-day refund, keep the file** policy.
 3. **Research scope:** Aim for **20 live, currently-ranking Etsy candle listings** across core search intents (hand poured soy, fall/autumn, gift/personalized/engagement, scent/lavender/vanilla, wedding/bachelorette, wooden wick/minimalist) plus noting the 2 verified seed listings below without replacing them.
 4. **Screenshots:** Any screenshots captured during browser research will be copied/saved into `research/` where accessible from the browser run. If Etsy blocks automated/browser access with a CAPTCHA or bot check, that block will be reported honestly rather than bypassed.
 5. **Etsy rules applied:**

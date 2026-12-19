@@ -54,10 +54,10 @@ Range: **0 to 5**.
 ## Result Messages by Score Band
 
 ### 0–2 / 5 — High Suppression Risk
-`Your score is [X]/5. Your listing is likely being suppressed in Etsy search. Dead single-word tags, buried scent/size terms, or missing attributes cost you impressions before a buyer ever sees your photos. Fix the first 3 words of your title first, swap every single-word tag for a 2–3 word buyer phrase (≤ 20 chars), and fill every attribute. If you want the exact 20 formulas and 8 verified tag sets ready to paste: Etsy Title & Tag Rebuild Kit — Candles ($14, instant download, 48-hour refund, keep the file).`
+`Your score is [X]/5. Your listing is likely being suppressed in Etsy search. Dead single-word tags, buried scent/size terms, or missing attributes cost you impressions before a buyer ever sees your photos. Fix the first 3 words of your title first, swap every single-word tag for a 2–3 word buyer phrase (≤ 20 chars), and fill every attribute. If you want the exact 20 formulas and 8 character-checked tag sets ready to paste: Etsy Candle Titles & Tags — 20 Formulas, 8 Sets ($14, instant download, 7-day refund, keep the file).`
 
 ### 3–4 / 5 — Leaving Views on the Table
-`Your score is [X]/5. You've got the basics right, but 1–2 wasted slots are holding your listing back from cleaner searches (check whichever question you missed above). Most candle sellers gain the fastest lift by putting size ("16 oz candle", "2 oz candle") and exact scent names up front, removing off-season tags, and picking one coherent tag set instead of mixing two. Full rewrite kit with 20 formulas + 8 verified tag sets is $14 (instant download, 48-hour refund, keep the file).`
+`Your score is [X]/5. You've got the basics right, but 1–2 wasted slots are holding your listing back from cleaner searches (check whichever question you missed above). Most candle sellers gain the fastest lift by putting size ("16 oz candle", "2 oz candle") and exact scent names up front, removing off-season tags, and picking one coherent tag set instead of mixing two. Full rewrite kit with 20 formulas + 8 character-checked tag sets is $14 (instant download, 7-day refund, keep the file).`
 
 ### 5 / 5 — Clean Setup
 `Your score is 5/5. Your title, tags, and attributes aren't what's blocking you — focus on your thumbnail photo, first 160 characters of your description (include burn time + "hand poured" + wax type), and testing one new scent or occasion angle. If you want to audit all 20 of your listings fast, reply for the $120 done-for-you 48-hour rewrite.`

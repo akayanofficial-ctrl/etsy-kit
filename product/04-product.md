@@ -134,7 +134,7 @@ Grounded in all 20 rows of `research/01-listings.md` (`S1–S2` seed bestsellers
 - Sizes are search terms. "16 oz candle" and "2 oz candle" belong in the title and in tags, never buried in the description.
 - Do not merge two tag sets into one listing. Each set is an alternative, not additive.
 
-Every tag verified programmatically with PowerShell (`\.Length`): **hard limit 20 characters**, multi-word phrases only, zero duplicates within a set.
+Every tag verified programmatically with PowerShell (`.Length`): **hard limit 20 characters**, multi-word phrases only, zero duplicates within a set.
 
 Note: These tag sets mine the seed clusters (`scent`, `material`, `gift`, `occasion`, `aesthetic`, `seasonal`, `problem`) and `S1`/`S2` titles. Replace 2-3 tags per listing with your exact scent name (per confirmed tactic: scent name is a search term; avoid `calming candle`).
 
@@ -281,11 +281,11 @@ Note: These tag sets mine the seed clusters (`scent`, `material`, `gift`, `occas
 ## 5. 9 Quiet Suppression Mistakes
 
 1. **Opening the title with "Handmade," your shop name, or filler** instead of the buyer search phrase (S1 opens Fall Candle; S2 opens Engagement Candle).
-2. **Using mood words instead of actual scent names** — "calming candle" is weak; lavender candle and anilla candle match real searches.
+2. **Using mood words instead of actual scent names** — "calming candle" is weak; lavender candle and vanilla candle match real searches.
 3. **Burying size and burn time in the bottom of the description** — 16 oz candle and 2 oz candle belong in titles and tags; burn time belongs in the first 160 characters.
 4. **Repeating single filler words across the title and all 13 tags** instead of using distinct buyer phrases.
 5. **Using single-word tags** (like candle, soy, gift) — they waste slots that could hold 2–3 word high-intent phrases (≤ 20 chars).
-6. **Leaving stale seasonal/holiday tags live off-season** (e.g., christmas candle in spring or all candle in February).
+6. **Leaving stale seasonal/holiday tags live off-season** (e.g., christmas candle in spring or fall candle in February).
 7. **Merging two tag sets into one listing** — mixing wedding and seasonal-fall dilutes relevance. Pick one set per listing.
 8. **Missing a recipient or occasion on gift-framed listings** — S2 pairs occasion (Engagement, Wedding, Bachelorette Party) with gift intent (Funny Gifts, Custom Engagement Gift).
 9. **Leaving Etsy attribute fields blank** — unfilled attributes make your listing invisible when buyers filter by scent, wax, vessel, or occasion.

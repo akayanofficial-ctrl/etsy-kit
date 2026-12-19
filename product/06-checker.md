@@ -1,0 +1,63 @@
+# Step 6 — Free Listing Checker (Google Form Spec)
+
+**Purpose:** Free lead magnet to post in Facebook groups, Reddit comments, and DMs. Scores any candle listing **0–5** and points low scorers to the `$14` rebuild kit.
+
+**Form Title:** `Free 2-Minute Etsy Candle Listing Checker`
+
+**Form Intro:** `Paste one listing below. Five quick checks show if Etsy search is suppressing your title or tags. Score is 0–5.`
+
+---
+
+## Questions (5 Questions, 1 Point Each)
+
+Optional email field (mark **optional**, not required, so Facebook groups accept it): `Email (optional — only if you want your 2 specific fixes sent back)`
+
+Optional URL field: `Paste your Etsy listing URL or full title`
+
+### Q1 — Front-Loading (0 or 1 pt)
+**Prompt:** `Does your exact scent name, season, or main occasion appear in the FIRST 3 words of your title? (Example: "Lavender Soy Candle", "Fall Candle", "Engagement Candle" — NOT "Handmade With Love..." or your shop name.)`
+- `Yes — buyer search term is in the first 3 words` → **+1 point**
+- `No — my shop name, "Handmade", or filler sits in the first 3 words` → **0 points**
+
+### Q2 — Keyword Repeats (0 or 1 pt)
+**Prompt:** `Does the word "candle" (or the exact same phrase) appear only ONCE in your title, or 3+ times?`
+- `Once (or twice max for distinct phrases like "Fall Candle / Mason Jar Candle")` → **+1 point**
+- `Repeated 3+ times or stuffed across unrelated phrases` → **0 points**
+
+### Q3 — Dead Single-Word Tags (0 or 1 pt)
+**Prompt:** `How many of your 13 Etsy tags are single words (like "candle", "soy", "gift", "lavender")?`
+- `0 single-word tags — all 13 are multi-word phrases (≤ 20 chars each)` → **+1 point**
+- `1 or more single-word tags` → **0 points**
+
+### Q4 — Stale Seasonal Tags (0 or 1 pt)
+**Prompt:** `Do you have off-season holiday or seasonal tags left live right now (for example, "christmas candle" in April or "fall candle" in February)?`
+- `No — every tag matches the current season or is evergreen` → **+1 point**
+- `Yes — at least one off-season holiday/seasonal tag is still live` → **0 points**
+
+### Q5 — Missing Attributes & Size Token (0 or 1 pt)
+**Prompt:** `Are all Etsy attribute fields filled (scent family, wax type, wick, vessel, size, burn time, occasion) AND is your size (e.g. "16 oz candle" or "2 oz candle") in your title/tags instead of buried in the description?`
+- `Yes — all attributes filled and size is in title/tags` → **+1 point**
+- `No — attributes left blank or size only appears in the description` → **0 points**
+
+---
+
+## Scoring Logic (Google Sheets Formula)
+
+Assuming form responses map `Yes` = 1, `No` = 0 in columns `D:H`:
+```excel
+=IF(LEFT(D2,3)="Yes",1,0) + IF(LEFT(E2,4)="Once",1,0) + IF(LEFT(F2,1)="0",1,0) + IF(LEFT(G2,2)="No",1,0) + IF(LEFT(H2,3)="Yes",1,0)
+```
+Range: **0 to 5**.
+
+---
+
+## Result Messages by Score Band
+
+### 0–2 / 5 — High Suppression Risk
+`Your score is [X]/5. Your listing is likely being suppressed in Etsy search. Dead single-word tags, buried scent/size terms, or missing attributes cost you impressions before a buyer ever sees your photos. Fix the first 3 words of your title first, swap every single-word tag for a 2–3 word buyer phrase (≤ 20 chars), and fill every attribute. If you want the exact 20 formulas and 8 verified tag sets ready to paste: Etsy Title & Tag Rebuild Kit — Candles ($14, instant download, 48-hour refund, keep the file).`
+
+### 3–4 / 5 — Leaving Views on the Table
+`Your score is [X]/5. You've got the basics right, but 1–2 wasted slots are holding your listing back from cleaner searches (check whichever question you missed above). Most candle sellers gain the fastest lift by putting size ("16 oz candle", "2 oz candle") and exact scent names up front, removing off-season tags, and picking one coherent tag set instead of mixing two. Full rewrite kit with 20 formulas + 8 verified tag sets is $14 (instant download, 48-hour refund, keep the file).`
+
+### 5 / 5 — Clean Setup
+`Your score is 5/5. Your title, tags, and attributes aren't what's blocking you — focus on your thumbnail photo, first 160 characters of your description (include burn time + "hand poured" + wax type), and testing one new scent or occasion angle. If you want to audit all 20 of your listings fast, reply for the $120 done-for-you 48-hour rewrite.`

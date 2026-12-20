@@ -44,3 +44,7 @@ Etsy weighs the first 3 words hardest. Most candle sellers open with "Handmade" 
 3. In Apps Script, click **`+`** next to **Files → Script**, name it `outreach`, paste `automation/gmail-outreach.gs`, and click **Save**.
 4. Add two daily **Time-driven** triggers: `sendDailyOutreach` and `send48hFollowUps`.
 5. If someone replies, set their `Status` to **`REPLIED`** so the 48h follow-up skips them.
+
+## 6. $120 Upsell Product (publish after the kit sells)
+
+Copy for a second Gumroad product is in [`../listing/11-custom-rewrite.md`](../listing/11-custom-rewrite.md): 20 rewritten titles, 260 character-checked tags, description openers, and an attribute checklist, delivered within 48 hours. Use the DM 3 text above once a buyer has the kit.

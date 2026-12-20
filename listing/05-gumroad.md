@@ -36,3 +36,13 @@ Anyone who hasn't launched yet. This rebuilds listings, it doesn't create them.
 Two rules the kit repeats because they matter: sizes are search terms, so "16 oz candle" goes in the title and tags, never buried in the description. And never merge two tag sets into one listing — each set is an alternative, not additive.
 
 Instant download. 7-day refund, no questions, keep the file.
+
+## FAQ
+
+**Will this get me more views overnight?** No. Etsy takes 14–21 days to re-index after edits. This fixes the structure that ranking candle listings use; photos, price, and demand still matter.
+
+**Do I need to paste Etsy login details?** No. It's a PDF you read and apply yourself.
+
+**I haven't launched yet — is this useful?** Not yet. It rebuilds live listings. Come back once you have at least one listing up.
+
+**Can you do the edits for me?** Yes — there's a separate $120 done-for-you 20-listing rewrite. See `11-custom-rewrite.md`.

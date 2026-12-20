@@ -11,5 +11,6 @@ Sellable digital kit for Etsy candle sellers (`$14` Gumroad product, instant dow
 - `product/Etsy-Candle-Titles-Tags-Kit.pdf` — exported PDF deliverable
 - `product/06-checker.md` — 5-question Google Form listing checker spec + Sheets scoring logic
 - `listing/05-gumroad.md` — Gumroad listing copy (`$14`)
+- `listing/11-custom-rewrite.md` — Gumroad copy for the $120 done-for-you 20-listing rewrite
 - `outreach/07-scripts.md` — 4 DM scripts + 4 community post scripts (all < 80 words, no emoji)
 - `08-manual-checklist.md` — launch checklist, posting schedule, and daily DM targets

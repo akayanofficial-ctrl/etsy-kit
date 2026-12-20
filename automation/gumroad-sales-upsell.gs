@@ -3,7 +3,7 @@
  *
  * Attach to the same Scoring Sheet:
  *   Sheet ID: 1AKctWSM-QiUPsJMsizf1VwmFckgoUDvqJlUNkB581HA
- *   Tab name: Sales
+ *   Tab name: Sales (created with headers automatically if it does not exist)
  *
  * Columns (row 1 = headers):
  *   A = Sale Date
@@ -24,58 +24,94 @@
  *      Copy the Web app URL.
  *   3. In Gumroad → Settings → Advanced → Ping: paste that Web app URL → Save.
  *   4. Add a daily Time-driven trigger for `sendPendingUpsells` (runs 24h after each sale).
+ *
+ * Verify before going live:
+ *   - Run `sendTestUpsell` from the editor: emails you the exact upsell buyers receive.
+ *   - Click "Send test ping to URL" in Gumroad: logs a row marked SKIP and emails you a
+ *     [TEST] sale alert. Test pings never email a buyer.
+ *
+ * If the handler fails (for example the Sheet is unavailable), it throws so Gumroad sees a
+ * 5xx and retries the ping; the Order ID check above ignores the repeats.
  */
 
 const SALES_TAB = "Sales";
 const SELLER_NOTIFY_EMAIL = "akayanofficial@gmail.com";
 const UPSELL_DELAY_HOURS = 24;
+const SALES_HEADERS = [
+  "Sale Date",
+  "Buyer Email",
+  "Buyer Name",
+  "Product",
+  "Price ($)",
+  "Order ID",
+  "Upsell Email Sent?",
+  "Upsell Sent At",
+  "Notes",
+];
 
 function doPost(e) {
-  try {
-    const p = (e && e.parameter) ? e.parameter : {};
-    const email = String(p.email || "").trim();
-    const fullName = String(p.full_name || p.purchaser_name || "").trim();
-    const product = String(p.product_name || "Etsy Candle Titles & Tags — 20 Formulas, 8 Sets").trim();
-    const priceCents = Number(p.price || 0);
-    const priceUsd = priceCents ? (priceCents / 100).toFixed(2) : "";
-    const saleId = String(p.sale_id || p.order_number || "").trim();
+  const p = (e && e.parameter) ? e.parameter : {};
+  const email = String(p.email || "").trim();
+  const fullName = String(p.full_name || p.purchaser_name || "").trim();
+  const product = String(p.product_name || "Etsy Candle Titles & Tags — 20 Formulas, 8 Sets").trim();
+  const priceCents = Number(p.price || 0);
+  const priceUsd = priceCents ? (priceCents / 100).toFixed(2) : "";
+  const saleId = String(p.sale_id || p.order_number || "").trim();
+  // Gumroad sets test=true on its "Send test ping" button and on purchases of your own product.
+  const isTest = String(p.test || "").toLowerCase() === "true";
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName(SALES_TAB);
-    if (!sheet) throw new Error(`Tab "${SALES_TAB}" not found.`);
+  const sheet = getSalesSheet();
 
-    // Deduplicate by Order ID
-    if (saleId && sheet.getLastRow() >= 2) {
-      const ids = sheet.getRange(2, 6, sheet.getLastRow() - 1, 1).getValues().flat().map(String);
-      if (ids.includes(saleId)) {
-        return ContentService.createTextOutput("duplicate_ignored");
-      }
-    }
-
-    sheet.appendRow([
-      new Date(),
-      email,
-      fullName,
-      product,
-      priceUsd,
-      saleId,
-      "",
-      "",
-      "",
-    ]);
-
-    if (SELLER_NOTIFY_EMAIL) {
-      MailApp.sendEmail({
-        to: SELLER_NOTIFY_EMAIL,
-        subject: `New Sale ($${priceUsd || "?"}) — ${product}`,
-        body: `Buyer: ${fullName || "(no name)"}\nEmail: ${email || "(none)"}\nOrder ID: ${saleId}\nPrice: $${priceUsd}\n\n$120 upsell email is queued to send in ${UPSELL_DELAY_HOURS}h.`,
-      });
-    }
-
-    return ContentService.createTextOutput("ok");
-  } catch (err) {
-    return ContentService.createTextOutput("error: " + err.message);
+  // Deduplicate by Order ID: Gumroad can deliver the same ping more than once.
+  if (saleId && isAlreadyLogged(sheet, saleId)) {
+    return ContentService.createTextOutput("duplicate_ignored");
   }
+
+  sheet.appendRow([
+    new Date(),
+    email,
+    fullName,
+    product,
+    priceUsd,
+    saleId,
+    isTest ? "SKIP" : "",
+    "",
+    isTest ? "Test ping — no upsell sent" : "",
+  ]);
+
+  if (SELLER_NOTIFY_EMAIL) {
+    MailApp.sendEmail({
+      to: SELLER_NOTIFY_EMAIL,
+      subject: `${isTest ? "[TEST] " : ""}New Sale ($${priceUsd || "?"}) — ${product}`,
+      body:
+        `Buyer: ${fullName || "(no name)"}\n` +
+        `Email: ${email || "(none)"}\n` +
+        `Order ID: ${saleId}\n` +
+        `Price: $${priceUsd}\n\n` +
+        (isTest
+          ? "Test ping — logged for checking, no upsell will be sent."
+          : `$120 upsell email is queued to send in ${UPSELL_DELAY_HOURS}h.`),
+    });
+  }
+
+  return ContentService.createTextOutput("ok");
+}
+
+function getSalesSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SALES_TAB);
+  if (!sheet) sheet = ss.insertSheet(SALES_TAB);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(SALES_HEADERS);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function isAlreadyLogged(sheet, saleId) {
+  if (sheet.getLastRow() < 2) return false;
+  const ids = sheet.getRange(2, 6, sheet.getLastRow() - 1, 1).getValues().flat().map(String);
+  return ids.includes(saleId);
 }
 
 function buildUpsellEmail(buyerName) {
@@ -92,9 +128,8 @@ function buildUpsellEmail(buyerName) {
 }
 
 function sendPendingUpsells() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SALES_TAB);
-  if (!sheet || sheet.getLastRow() < 2) return;
+  const sheet = getSalesSheet();
+  if (sheet.getLastRow() < 2) return;
 
   const now = Date.now();
   const minAgeMs = UPSELL_DELAY_HOURS * 60 * 60 * 1000;
@@ -119,4 +154,13 @@ function sendPendingUpsells() {
   }
 
   Logger.log("sendPendingUpsells sent=%s", sent);
+}
+
+/**
+ * Emails the $120 upsell to YOU so you can see exactly what buyers receive.
+ * Run from the Apps Script editor; does not touch the Sales tab.
+ */
+function sendTestUpsell() {
+  const { subject, body } = buildUpsellEmail("");
+  MailApp.sendEmail({ to: SELLER_NOTIFY_EMAIL, subject: `[TEST] ${subject}`, body });
 }

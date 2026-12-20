@@ -23,7 +23,9 @@
             { "name": "product_name", "value": "={{ $json.body.product_name }}", "type": "string" },
             { "name": "price_usd", "value": "={{ ($json.body.price ? Number($json.body.price) / 100 : 14).toFixed(2) }}", "type": "string" },
             { "name": "sale_id", "value": "={{ $json.body.sale_id || $json.body.order_number || '' }}", "type": "string" },
-            { "name": "sale_date", "value": "={{ $now.toISO() }}", "type": "string" }
+            { "name": "sale_date", "value": "={{ $now.toISO() }}", "type": "string" },
+            { "name": "is_test", "value": "={{ $json.body.test === 'true' || $json.body.test === true }}", "type": "boolean" },
+            { "name": "upsell_to", "value": "={{ ($json.body.test === 'true' || $json.body.test === true) ? 'akayanofficial@gmail.com' : $json.body.email }}", "type": "string" }
           ]
         }
       },
@@ -47,7 +49,8 @@
             "Product": "={{ $json.product_name }}",
             "Price ($)": "={{ $json.price_usd }}",
             "Order ID": "={{ $json.sale_id }}",
-            "Upsell Email Sent?": ""
+            "Upsell Email Sent?": "",
+            "Notes": "={{ $json.is_test ? 'Test ping — upsell goes to the seller' : '' }}"
           }
         }
       },
@@ -60,8 +63,8 @@
     {
       "parameters": {
         "sendTo": "akayanofficial@gmail.com",
-        "subject": "=New Sale (${{ $json.price_usd }}) — Etsy Candle Kit",
-        "message": "=Buyer: {{ $json.buyer_name }}\nEmail: {{ $json.email }}\nOrder ID: {{ $json.sale_id }}\nPrice: ${{ $json.price_usd }}",
+        "subject": "={{ $('Normalize Sale Fields').item.json.is_test ? '[TEST] ' : '' }}New Sale (${{ $('Normalize Sale Fields').item.json.price_usd }}) — Etsy Candle Kit",
+        "message": "=Buyer: {{ $('Normalize Sale Fields').item.json.buyer_name }}\nEmail: {{ $('Normalize Sale Fields').item.json.email }}\nOrder ID: {{ $('Normalize Sale Fields').item.json.sale_id }}\nPrice: ${{ $('Normalize Sale Fields').item.json.price_usd }}",
         "emailType": "text"
       },
       "id": "4",
@@ -80,9 +83,9 @@
     },
     {
       "parameters": {
-        "sendTo": "={{ $json.email }}",
-        "subject": "Want me to rewrite all 20 candle listings for you?",
-        "message": "=Hi {{ $json.buyer_name }},\n\nThanks for grabbing the candle kit. If you don't want to spend an afternoon doing the edits yourself, I'll rewrite all 20 of your listings for you — titles, all 13 character-checked tags each, description first 160 chars, and attribute checklist. $120 flat, delivered in 48 hours. No pressure either way, just reply if you want a slot.",
+        "sendTo": "={{ $('Normalize Sale Fields').item.json.upsell_to }}",
+        "subject": "={{ $('Normalize Sale Fields').item.json.is_test ? '[TEST] ' : '' }}Want me to rewrite all 20 candle listings for you?",
+        "message": "={{ $('Normalize Sale Fields').item.json.buyer_name ? 'Hi ' + $('Normalize Sale Fields').item.json.buyer_name + ',' : 'Hi,' }}\n\nThanks for grabbing the candle kit. If you don't want to spend an afternoon doing the edits yourself, I'll rewrite all 20 of your listings for you — titles, all 13 character-checked tags each, description first 160 chars, and attribute checklist. $120 flat, delivered in 48 hours. No pressure either way, just reply if you want a slot.",
         "emailType": "text"
       },
       "id": "6",

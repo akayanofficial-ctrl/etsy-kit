@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 2-Minute Etsy Candle Listing Checker</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #645c53;
+      --border: #e4ddd3;
+      --accent: #7a4b2a;
+      --accent-dark: #5e381e;
+      --soft: #f2ebe1;
+      --ok: #1f6b45;
+      --warn: #8a5a00;
+      --bad: #8e2424;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .intro { color: var(--muted); margin: 0; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .q-title {
+      font-weight: 650;
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+    .q-prompt {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 12px;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d5cdc2;
+      border-radius: 9px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fff;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 75, 42, 0.14);
+    }
+    label.opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    label.opt:last-child { margin-bottom: 0; }
+    label.opt:hover { background: var(--soft); }
+    label.opt input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .err {
+      color: var(--bad);
+      font-size: 14px;
+      margin: 10px 0 0;
+      display: none;
+    }
+    .result {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin-top: 16px;
+    }
+    .score-pill {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .band-bad { border-color: var(--bad); }
+    .band-bad .score-pill { background: #fbeaea; color: var(--bad); }
+    .band-warn { border-color: var(--warn); }
+    .band-warn .score-pill { background: #fdf3de; color: var(--warn); }
+    .band-ok { border-color: var(--ok); }
+    .band-ok .score-pill { background: #e6f4ec; color: var(--ok); }
+    .result h2 { margin: 0 0 8px; font-size: 20px; }
+    .result p { margin: 0 0 12px; font-size: 15px; }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 650;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .cta:hover { background: var(--accent-dark); }
+    .missed {
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .missed ul { margin: 6px 0 0 18px; padding: 0; }
+    .copy-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #d5cdc2;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .small { font-size: 12px; color: var(--muted); margin-top: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Etsy Candle SEO Check</div>
+      <h1>Free 2-Minute Etsy Candle Listing Checker</h1>
+      <p class="intro">Paste one listing and answer five quick checks. Scores your title and tags 0-5 in about two minutes.</p>
+    </div>
+
+    <form id="checkerForm" novalidate>
+      <div class="card">
+        <p class="q-title">Listing URL or full title *</p>
+        <p class="q-prompt">Paste your Etsy listing URL or full title</p>
+        <input type="text" id="listing" name="listing" placeholder="e.g. Lavender Soy Candle — 8 oz Amber Jar" required>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Q1 — Front-Loading</p>
+        <p class="q-prompt">Does your exact scent name, season, or main occasion appear in the FIRST 3 words of your title? (Example: "Lavender Soy Candle", "Fall Candle", "Engagement Candle" — NOT "Handmade With Love..." or your shop name.)</p>
+        <label class="opt"><input type="radio" name="q1" value="1"><span>Yes — buyer search term is in the first 3 words</span></label>
+        <label class="opt"><input type="radio" name="q1" value="0"><span>No — my shop name, "Handmade", or filler sits in the first 3 words</span></label>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Q2 — Keyword Repeats</p>
+        <p class="q-prompt">How many times do you repeat the exact same phrase (or stuff "candle" across unrelated words) in your title?</p>
+        <label class="opt"><input type="radio" name="q2" value="1"><span>Once</span></label>
+        <label class="opt"><input type="radio" name="q2" value="1"><span>Two or three times, each inside a different phrase (e.g. "Fall Candle / Mason Jar Candle")</span></label>
+        <label class="opt"><input type="radio" name="q2" value="0"><span>Four or more times, or repeated as a bare word</span></label>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Q3 — Dead Single-Word Tags</p>
+        <p class="q-prompt">How many of your 13 Etsy tags are single words (like "candle", "soy", "gift", "lavender")?</p>
+        <label class="opt"><input type="radio" name="q3" value="1"><span>0 single-word tags — all 13 are multi-word phrases (≤ 20 chars each)</span></label>
+        <label class="opt"><input type="radio" name="q3" value="0"><span>1 or more single-word tags</span></label>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Q4 — Stale Seasonal Tags</p>
+        <p class="q-prompt">Do you have off-season holiday or seasonal tags left live right now (for example, "christmas candle" in April or "fall candle" in February)?</p>
+        <label class="opt"><input type="radio" name="q4" value="1"><span>No — every tag matches the current season or is evergreen</span></label>
+        <label class="opt"><input type="radio" name="q4" value="0"><span>Yes — at least one off-season holiday/seasonal tag is still live</span></label>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Q5 — Missing Attributes &amp; Size Token</p>
+        <p class="q-prompt">Are all Etsy attribute fields filled (scent family, wax type, wick, vessel, size, burn time, occasion) AND is your size (e.g. "16 oz candle" or "2 oz candle") in your title/tags instead of buried in the description?</p>
+        <label class="opt"><input type="radio" name="q5" value="1"><span>Yes — all attributes filled and size is in title/tags</span></label>
+        <label class="opt"><input type="radio" name="q5" value="0"><span>No — attributes left blank or size only appears in the description</span></label>
+      </div>
+
+      <div class="card">
+        <p class="q-title">Email (optional)</p>
+        <p class="q-prompt">Optional — only if you want your 2 specific fixes sent back.</p>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+      </div>
+
+      <button type="submit" class="btn">Score My Listing (0–5)</button>
+      <p class="err" id="errMsg"></p>
+    </form>
+
+    <div class="result" id="resultBox" aria-live="polite">
+      <div class="score-pill" id="scorePill"></div>
+      <h2 id="bandTitle"></h2>
+      <p id="bandText"></p>
+      <div class="missed" id="missedBox" style="display:none;">
+        <strong>Checks to fix first:</strong>
+        <ul id="missedList"></ul>
+      </div>
+      <a class="cta" id="ctaLink" href="https://akayan1.gumroad.com/l/etsy-candle-titles-tags" style="display:none;">Get the 20 Formulas &amp; 8 Tag Sets ($14)</a>
+      <div class="copy-row">
+        <button type="button" class="btn-ghost" id="copyBtn">Copy score summary</button>
+        <button type="button" class="btn-ghost" id="resetBtn">Check another listing</button>
+      </div>
+    </div>
+
+    <p class="small">No signup required. Instant client-side score — your listing stays in your browser.</p>
+  </div>
+
+  <script>
+    const GUMROAD_URL = "https://akayan1.gumroad.com/l/etsy-candle-titles-tags";
+    const labels = {
+      q1: "Q1 — Put exact scent, season, or occasion in the first 3 words",
+      q2: "Q2 — Cut repeated phrases or bare 'candle' stuffing",
+      q3: "Q3 — Replace single-word tags with 2–3 word phrases (≤ 20 chars)",
+      q4: "Q4 — Remove off-season holiday or seasonal tags",
+      q5: "Q5 — Fill all attributes and move size (e.g. 16 oz candle) into title/tags"
+    };
+
+    let lastSummary = "";
+
+    document.getElementById("checkerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const err = document.getElementById("errMsg");
+      err.style.display = "none";
+
+      const listing = document.getElementById("listing").value.trim();
+      if (!listing) {
+        err.textContent = "Paste your Etsy listing URL or full title first.";
+        err.style.display = "block";
+        document.getElementById("listing").focus();
+        return;
+      }
+
+      let score = 0;
+      const missed = [];
+      for (const q of ["q1", "q2", "q3", "q4", "q5"]) {
+        const chosen = document.querySelector(`input[name="${q}"]:checked`);
+        if (!chosen) {
+          err.textContent = "Answer all 5 checks to get your score.";
+          err.style.display = "block";
+          return;
+        }
+        if (chosen.value === "1") {
+          score += 1;
+        } else {
+          missed.push(labels[q]);
+        }
+      }
+
+      const box = document.getElementById("resultBox");
+      const pill = document.getElementById("scorePill");
+      const title = document.getElementById("bandTitle");
+      const text = document.getElementById("bandText");
+      const cta = document.getElementById("ctaLink");
+      const missedBox = document.getElementById("missedBox");
+      const missedList = document.getElementById("missedList");
+
+      box.className = "result";
+      pill.textContent = `Score: ${score} / 5`;
+
+      if (score <= 2) {
+        box.classList.add("band-bad");
+        title.textContent = "High Suppression Risk";
+        text.textContent = `Your score is ${score}/5. Your listing is likely being suppressed in Etsy search. Dead single-word tags, buried scent/size terms, or missing attributes cost you impressions before a buyer ever sees your photos. Fix the first 3 words of your title first, swap every single-word tag for a 2–3 word buyer phrase (≤ 20 chars), and fill every attribute. If you want the exact 20 formulas and 8 character-checked tag sets ready to paste: Etsy Candle Titles & Tags — 20 Formulas, 8 Sets ($14, instant download, 7-day refund, keep the file): ${GUMROAD_URL}`;
+        cta.style.display = "inline-block";
+      } else if (score <= 4) {
+        box.classList.add("band-warn");
+        title.textContent = "Leaving Views on the Table";
+        text.textContent = `Your score is ${score}/5. You've got the basics right, but 1–2 wasted slots are holding your listing back from cleaner searches (check whichever question you missed above). Most candle sellers gain the fastest lift by putting size ("16 oz candle", "2 oz candle") and exact scent names up front, removing off-season tags, and picking one coherent tag set instead of mixing two. Full rewrite kit with 20 formulas + 8 character-checked tag sets is $14 (instant download, 7-day refund, keep the file): ${GUMROAD_URL}`;
+        cta.style.display = "inline-block";
+      } else {
+        box.classList.add("band-ok");
+        title.textContent = "Clean Setup";
+        text.textContent = `Your score is 5/5. Your title, tags, and attributes aren't what's blocking you — focus on your thumbnail photo, first 160 characters of your description (include burn time + "hand poured" + wax type), and testing one new scent or occasion angle. If you want to audit all 20 of your listings fast, reply for the $120 done-for-you 48-hour rewrite.`;
+        cta.style.display = "none";
+      }
+
+      if (missed.length) {
+        missedList.innerHTML = missed.map(m => `<li>${m}</li>`).join("");
+        missedBox.style.display = "block";
+      } else {
+        missedBox.style.display = "none";
+      }
+
+      lastSummary = `Listing: ${listing}\nScore: ${score}/5 (${title.textContent})` + (missed.length ? `\nFix: ${missed.join("; ")}` : "");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async function () {
+      const btn = this;
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Select text above to copy";
+      }
+      setTimeout(() => { btn.textContent = "Copy score summary"; }, 1800);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      document.getElementById("checkerForm").reset();
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("errMsg").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

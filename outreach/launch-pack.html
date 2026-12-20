@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Candle Kit — Launch Pack</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1f1d1a;
+    --muted: #6b665e;
+    --line: #e2ddd3;
+    --accent: #b4532a;
+    --ok: #2f7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --card: #211f1c;
+      --ink: #f1ede6;
+      --muted: #a39d93;
+      --line: #35322d;
+      --accent: #e08a5f;
+      --ok: #6cc08f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 12px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header, main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; margin: 4px 0; }
+  h2 { font-size: 1.05rem; margin: 0; }
+  .lede { color: var(--muted); margin: 0 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 0 0 12px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .note { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0 0;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-width: 92px;
+    cursor: pointer;
+  }
+  button.done { background: var(--ok); }
+  .links a {
+    display: block;
+    padding: 10px 0 0;
+    color: var(--accent);
+    word-break: break-all;
+  }
+  label { display: block; font-size: 0.9rem; color: var(--muted); margin: 12px 0 4px; }
+  input {
+    width: 100%;
+    font: inherit;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .toast {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: 696px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.95rem;
+  }
+  .toast:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Etsy Candle Kit — Launch Pack</h1>
+  <p class="lede">Tap Copy, then paste into the group, channel or DM. Fill the three boxes to personalise the DMs.</p>
+</header>
+
+<main>
+  <section class="card links">
+    <h2>Your links</h2>
+    <a href="https://akayan1.gumroad.com/l/etsy-candle-titles-tags">Paid kit — $14, instant download, 7-day refund</a>
+    <a href="https://akayanofficial-ctrl.github.io/etsy-kit/checker/">Free instant web checker (no signup)</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSelj2xt9CQhnHMdKxFK7EHEgHxemtcEn_rimHqtAlBZ0svA0g/viewform">Free form checker (emails the score and fixes)</a>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Facebook group post</h2>
+      <button type="button" data-copy="facebook">Copy</button>
+    </div>
+    <p class="note">Etsy seller, Etsy SEO and candle maker groups. Read the pinned rules first.</p>
+    <pre id="facebook">Put together a free 5-question listing checker for Etsy candle shops. It checks title front-loading, keyword repeats, single-word tags, off-season tags, and missing attributes, then scores your listing 0-5. No signup required:
+https://akayanofficial-ctrl.github.io/etsy-kit/checker/
+
+Drop a link or paste your title in the comments and I'll score it for you right here.</pre>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Discord seller channel post</h2>
+      <button type="button" data-copy="discord">Copy</button>
+    </div>
+    <p class="note">Seller channels in candle and handmade Discord servers.</p>
+    <pre id="discord">Quick question for the candle sellers here — anyone else notice views dropping when titles open with shop names or "calming candle" instead of the actual scent? Pulling patterns from ranking candle titles, they almost always lead with the scent or occasion in 3 words, put oz size in the title/tags, and keep wax + burn time in the first 160 chars. Made a free 2-min checker if anyone wants to test a listing:
+https://akayanofficial-ctrl.github.io/etsy-kit/checker/</pre>
+  </section>
+
+  <section class="card">
+    <h2>Reddit value post — r/EtsySellers</h2>
+    <p class="note">No link in the post. Offer to check titles in the comments.</p>
+    <div class="head">
+      <h2>Title</h2>
+      <button type="button" data-copy="reddit-title">Copy</button>
+    </div>
+    <pre id="reddit-title">Two small title fixes for candle listings</pre>
+    <div class="head" style="margin-top: 12px;">
+      <h2>Body</h2>
+      <button type="button" data-copy="reddit-body">Copy</button>
+    </div>
+    <pre id="reddit-body">Etsy weighs the first 3 words hardest. Most candle sellers open with "Handmade" or their shop name and bury scent or size ("16 oz candle", "2 oz candle") in the description. Front-load the exact scent or occasion, put "hand poured" + wax + burn time in the first 160 description characters, and stick to one tag set per listing. Happy to check anyone's title below.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Personalise the DMs</h2>
+    <label for="listing">Their listing title</label>
+    <input id="listing" placeholder="e.g. Cozy Fall Candle 8 oz">
+    <label for="first-word">Their first word</label>
+    <input id="first-word" placeholder="e.g. Handmade">
+    <label for="score">Their checker score</label>
+    <input id="score" inputmode="numeric" placeholder="e.g. 2">
+    <p class="note">Leave a box empty to keep the [placeholder] in the copied text.</p>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>DM 1 — no views</h2>
+      <button type="button" data-copy="dm1">Copy</button>
+    </div>
+    <p class="note">To sellers posting about low views. Mention their own listing in the first line.</p>
+    <pre id="dm1" data-template>Saw your post about no views. Looked at your shop — [their listing] opens with [their first word], so the scent is buried past word 3 where Etsy barely weighs it. Move the scent to the front, put your size in the title and tags. Want the free 5-question checker I use? Scores it in 2 min.</pre>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>When they say yes</h2>
+      <button type="button" data-copy="dm-yes">Copy</button>
+    </div>
+    <pre id="dm-yes">Here it is (no signup, 2 min): https://akayanofficial-ctrl.github.io/etsy-kit/checker/
+Or if you want the score + fixes emailed to you: https://docs.google.com/forms/d/e/1FAIpQLSelj2xt9CQhnHMdKxFK7EHEgHxemtcEn_rimHqtAlBZ0svA0g/viewform</pre>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>DM 2 — after the checker</h2>
+      <button type="button" data-copy="dm2">Copy</button>
+    </div>
+    <p class="note">For scores under 5.</p>
+    <pre id="dm2" data-template>Checked your answers — [X]/5. Two fixes: front-load the exact scent or occasion in words 1-3, and swap every single-word or off-season tag for a 2-3 word buyer phrase, max 20 chars. I built 20 candle title formulas and 8 tag sets that do it for you, $14, instant download, 7-day refund, keep the file: https://akayan1.gumroad.com/l/etsy-candle-titles-tags</pre>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>DM 3 — $120 rewrite (buyers only)</h2>
+      <button type="button" data-copy="dm3">Copy</button>
+    </div>
+    <p class="note">Check the Sales tab before sending. Skip this DM if the buyer has already received the offer or an email is queued.</p>
+    <pre id="dm3">Thanks for grabbing the candle kit. If you don't want to spend an afternoon doing the edits yourself, I'll rewrite all 20 of your listings for you — titles, all 13 character-checked tags each, description first 160 chars, and attribute checklist. $120 flat, delivered in 48 hours. No pressure either way, just reply if you want a slot.</pre>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>DM 4 — 48h bump</h2>
+      <button type="button" data-copy="dm4">Copy</button>
+    </div>
+    <p class="note">Send once, 48 hours after DM 3. Then stop.</p>
+    <pre id="dm4">Quick bump in case this got buried. Happy to rewrite the first listing free so you can see the difference in structure before paying anything for the full 20-listing pack. No rush either way.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Keep it safe</h2>
+    <ul>
+      <li>20 personalised DMs a day, never copy-paste blindly.</li>
+      <li>One bump only, then stop.</li>
+      <li>No Gumroad link in Reddit post bodies.</li>
+      <li>Reply to every comment on your posts.</li>
+    </ul>
+  </section>
+</main>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script>
+  const toast = document.getElementById("toast");
+  const templates = [...document.querySelectorAll("[data-template]")].map((pre) => ({
+    pre,
+    raw: pre.textContent,
+  }));
+  const fields = {
+    listing: document.getElementById("listing"),
+    firstWord: document.getElementById("first-word"),
+    score: document.getElementById("score"),
+  };
+
+  function fill(text) {
+    const value = (field, placeholder) => field.value.trim() || placeholder;
+    return text
+      .replace("[their listing]", () => value(fields.listing, "[their listing]"))
+      .replace("[their first word]", () => value(fields.firstWord, "[their first word]"))
+      .replace("[X]", () => value(fields.score, "[X]"));
+  }
+
+  function renderTemplates() {
+    templates.forEach(({ pre, raw }) => {
+      pre.textContent = fill(raw);
+    });
+  }
+
+  async function copyFrom(pre) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        return true;
+      } catch (err) {
+        // Fall through to the selection method below.
+      }
+    }
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+      return document.execCommand("copy");
+    } catch (err) {
+      return false;
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.textContent = "";
+    }, 2600);
+  }
+
+  Object.values(fields).forEach((field) => {
+    field.addEventListener("input", renderTemplates);
+  });
+
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const copied = await copyFrom(document.getElementById(button.dataset.copy));
+      button.textContent = copied ? "Copied" : "Selected";
+      button.classList.toggle("done", copied);
+      showToast(
+        copied
+          ? "Copied — paste it where you want it."
+          : "Copy is blocked here. The text is selected: press and hold it, then tap Copy."
+      );
+      setTimeout(() => {
+        button.textContent = "Copy";
+        button.classList.remove("done");
+      }, 1800);
+    });
+  });
+</script>
+</body>
+</html>

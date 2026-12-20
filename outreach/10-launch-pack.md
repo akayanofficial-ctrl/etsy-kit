@@ -1,5 +1,7 @@
 # Ready-to-Paste Launch Pack (Live URLs Included)
 
+[Open the phone-friendly copy page](./launch-pack.html) for the community posts and personalised DM scripts.
+
 ## Live Links
 - **Paid Kit ($14, instant download, 7-day refund):** https://akayan1.gumroad.com/l/etsy-candle-titles-tags
 - **Free Instant Web Checker (no signup):** https://akayanofficial-ctrl.github.io/etsy-kit/checker/

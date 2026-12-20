@@ -1,0 +1,108 @@
+{
+  "name": "Etsy Candle Kit — Gumroad Sale to $120 Upsell",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gumroad-etsy-kit-sale",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Gumroad Ping Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "name": "email", "value": "={{ $json.body.email }}", "type": "string" },
+            { "name": "buyer_name", "value": "={{ $json.body.full_name || $json.body.purchaser_name || '' }}", "type": "string" },
+            { "name": "product_name", "value": "={{ $json.body.product_name }}", "type": "string" },
+            { "name": "price_usd", "value": "={{ ($json.body.price ? Number($json.body.price) / 100 : 14).toFixed(2) }}", "type": "string" },
+            { "name": "sale_id", "value": "={{ $json.body.sale_id || $json.body.order_number || '' }}", "type": "string" },
+            { "name": "sale_date", "value": "={{ $now.toISO() }}", "type": "string" }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Normalize Sale Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "1AKctWSM-QiUPsJMsizf1VwmFckgoUDvqJlUNkB581HA", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Sales", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Sale Date": "={{ $json.sale_date }}",
+            "Buyer Email": "={{ $json.email }}",
+            "Buyer Name": "={{ $json.buyer_name }}",
+            "Product": "={{ $json.product_name }}",
+            "Price ($)": "={{ $json.price_usd }}",
+            "Order ID": "={{ $json.sale_id }}",
+            "Upsell Email Sent?": ""
+          }
+        }
+      },
+      "id": "3",
+      "name": "Log Sale in Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "akayanofficial@gmail.com",
+        "subject": "=New Sale (${{ $json.price_usd }}) — Etsy Candle Kit",
+        "message": "=Buyer: {{ $json.buyer_name }}\nEmail: {{ $json.email }}\nOrder ID: {{ $json.sale_id }}\nPrice: ${{ $json.price_usd }}",
+        "emailType": "text"
+      },
+      "id": "4",
+      "name": "Notify Seller (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [940, 200]
+    },
+    {
+      "parameters": { "amount": 24, "unit": "hours" },
+      "id": "5",
+      "name": "Wait 24 Hours",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [940, 400]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Want me to rewrite all 20 candle listings for you?",
+        "message": "=Hi {{ $json.buyer_name }},\n\nThanks for grabbing the candle kit. If you don't want to spend an afternoon doing the edits yourself, I'll rewrite all 20 of your listings for you — titles, all 13 character-checked tags each, description first 160 chars, and attribute checklist. $120 flat, delivered in 48 hours. No pressure either way, just reply if you want a slot.",
+        "emailType": "text"
+      },
+      "id": "6",
+      "name": "Send $120 Upsell (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1180, 400]
+    }
+  ],
+  "connections": {
+    "Gumroad Ping Webhook": { "main": [[{ "node": "Normalize Sale Fields", "type": "main", "index": 0 }]] },
+    "Normalize Sale Fields": { "main": [[{ "node": "Log Sale in Google Sheet", "type": "main", "index": 0 }]] },
+    "Log Sale in Google Sheet": {
+      "main": [[
+        { "node": "Notify Seller (Gmail)", "type": "main", "index": 0 },
+        { "node": "Wait 24 Hours", "type": "main", "index": 0 }
+      ]]
+    },
+    "Wait 24 Hours": { "main": [[{ "node": "Send $120 Upsell (Gmail)", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

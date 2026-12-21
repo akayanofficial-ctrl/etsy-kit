@@ -50,8 +50,20 @@
             "Price ($)": "={{ $json.price_usd }}",
             "Order ID": "={{ $json.sale_id }}",
             "Upsell Email Sent?": "",
+            "Upsell Sent At": "",
             "Notes": "={{ $json.is_test ? 'Test ping — upsell goes to the seller' : '' }}"
-          }
+          },
+          "schema": [
+            { "id": "Sale Date", "displayName": "Sale Date", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Buyer Email", "displayName": "Buyer Email", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Buyer Name", "displayName": "Buyer Name", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Product", "displayName": "Product", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Price ($)", "displayName": "Price ($)", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Order ID", "displayName": "Order ID", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Upsell Email Sent?", "displayName": "Upsell Email Sent?", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false },
+            { "id": "Upsell Sent At", "displayName": "Upsell Sent At", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": true },
+            { "id": "Notes", "displayName": "Notes", "type": "string", "required": false, "defaultMatch": false, "display": true, "canBeUsedToMatch": true, "removed": false }
+          ]
         }
       },
       "id": "3",
